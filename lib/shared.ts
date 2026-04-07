@@ -1,11 +1,11 @@
-export const appName = 'My App';
+export const appName = 'WF Guides';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';
 
-// fill this with your actual GitHub info, for example:
+// Update user/repo to match your actual GitHub repo if/when you push it
 export const gitConfig = {
-  user: 'fuma-nama',
-  repo: 'fumadocs',
+  user: 'Reuzehagel',
+  repo: 'wf-guides',
   branch: 'main',
 };

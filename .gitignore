@@ -11,6 +11,9 @@
 /build
 *.tsbuildinfo
 
+# brainstorming visual companion sessions
+.superpowers/
+
 # misc
 .DS_Store
 *.pem
