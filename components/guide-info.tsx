@@ -43,7 +43,7 @@ export function GuideInfo({ overview, requirements, rewards }: GuideInfoProps) {
               <p className="text-[9px] font-semibold uppercase tracking-widest text-fd-muted-foreground/60">
                 Rewards
               </p>
-              <span className="inline-flex w-fit items-center rounded-full border border-green-800 bg-green-950 px-3 py-1 text-[11px] text-green-200">
+              <span className="inline-flex w-fit items-center rounded-full border border-green-800 bg-green-950 px-2.5 py-0.5 text-[10px] text-green-200">
                 {rewards}
               </span>
             </div>
