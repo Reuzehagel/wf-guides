@@ -30,7 +30,7 @@ export function GuideInfo({ overview, requirements, rewards }: GuideInfoProps) {
               <ul className="flex list-none flex-col gap-1 p-0 m-0">
                 {requirements.map((req, i) => (
                   <li key={i} className="flex items-center gap-2 text-[11px] text-fd-foreground/80">
-                    <span className="inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-fd-primary" />
+                    <span className="text-fd-muted-foreground">—</span>
                     {req}
                   </li>
                 ))}
