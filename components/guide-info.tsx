@@ -6,33 +6,48 @@ interface GuideInfoProps {
 
 export function GuideInfo({ overview, requirements, rewards }: GuideInfoProps) {
   return (
-    <div className="my-6 rounded-lg border border-fd-border bg-fd-card p-5 text-fd-card-foreground">
+    <div className="my-6 overflow-hidden rounded-lg border border-fd-border font-sans">
+      <div className="flex items-center gap-2 border-b border-fd-border bg-fd-muted px-4 py-2">
+        <div className="h-3.5 w-0.5 flex-shrink-0 rounded-sm bg-fd-primary" />
+        <span className="text-[10px] font-bold uppercase tracking-widest text-fd-muted-foreground">
+          Guide Info
+        </span>
+      </div>
+
       {overview && (
-        <div className="mb-4">
-          <p className="text-sm leading-relaxed">{overview}</p>
+        <div className="border-b border-fd-border bg-fd-card px-4 py-3.5">
+          <p className="text-sm leading-relaxed text-fd-muted-foreground">{overview}</p>
         </div>
       )}
-      {requirements && requirements.length > 0 && (
-        <div className="mb-4">
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-fd-muted-foreground">
-            Requirements
-          </h4>
-          <ul className="space-y-1">
-            {requirements.map((req, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm">
-                <span className="mt-0.5 text-fd-primary">✓</span>
-                <span>{req}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {rewards && (
-        <div>
-          <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-fd-muted-foreground">
-            Rewards
-          </h4>
-          <p className="text-sm">{rewards}</p>
+
+      {(requirements?.length || rewards) && (
+        <div className="grid grid-cols-2 bg-fd-card/50">
+          {requirements && requirements.length > 0 && (
+            <div className="px-4 py-3 border-r border-fd-border">
+              <p className="mb-2 text-[9px] font-semibold uppercase tracking-widest text-fd-muted-foreground/60">
+                Requirements
+              </p>
+              <ul className="flex flex-col gap-1.5">
+                {requirements.map((req, i) => (
+                  <li key={i} className="flex items-center gap-2 text-[11px] text-fd-foreground/80">
+                    <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-fd-primary" />
+                    {req}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {rewards && (
+            <div className="px-4 py-3 flex flex-col gap-2">
+              <p className="text-[9px] font-semibold uppercase tracking-widest text-fd-muted-foreground/60">
+                Rewards
+              </p>
+              <span className="inline-flex w-fit items-center rounded-full border border-green-800 bg-green-950 px-3 py-1 text-[11px] text-green-200">
+                {rewards}
+              </span>
+            </div>
+          )}
         </div>
       )}
     </div>
