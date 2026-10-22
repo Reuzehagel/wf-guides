@@ -13,7 +13,7 @@ A Fumadocs-based site (`wf-guides`) for Warframe guides covering farming, progre
 
 ## Audience
 
-All skill levels — new players and veterans alike. Guides should briefly explain *what* something is before explaining *how* to do it. No assumptions about prior knowledge beyond what the guide itself covers.
+All skill levels — new players and veterans alike. Guides should briefly explain _what_ something is before explaining _how_ to do it. No assumptions about prior knowledge beyond what the guide itself covers.
 
 ---
 
@@ -99,12 +99,16 @@ Every guide opens with a `<GuideInfo>` component that renders a consistent info 
 ```mdx
 <GuideInfo
   overview="Endo is used to rank up mods. You'll need it constantly throughout the game."
-  requirements={["Completed The War Within", "Steel Path access (for Arbitrations)"]}
+  requirements={[
+    "Completed The War Within",
+    "Steel Path access (for Arbitrations)",
+  ]}
   rewards="500–10,000 Endo per run depending on method"
 />
 ```
 
 Renders as a styled card containing:
+
 - **Overview** — 1–3 sentence plain-language explanation of what this thing is
 - **Requirements** — checklist of things that gate access to the methods in this guide
 - **Rewards** — drop rates or outcomes (farms only; omit for non-farm guides)
@@ -134,11 +138,13 @@ Only add tiers that exist. A single-method guide skips tier headings entirely an
 ## Style Conventions
 
 **Heading vocabulary** (use these names when the section exists):
+
 - `## Early Game` / `## Mid Game` / `## Endgame` — method tiers
 - `## Tips & Gotchas` — efficiency tricks, common mistakes, things players miss
 - `## See Also` — external links and related guides on this site
 
 **Rules:**
+
 - Always open with `<GuideInfo>` before any body content
 - Drop rates and numerical data go in tables, not prose
 - External links belong in `## See Also` at the bottom, not inline mid-paragraph
@@ -157,10 +163,10 @@ Only add tiers that exist. A single-method guide skips tier headings entirely an
 
 ## Custom Components to Build
 
-| Component | Purpose |
-|-----------|---------|
-| `<GuideInfo>` | Consistent top block — overview, requirements, rewards |
-| `<YouTube>` | Embed YouTube videos (defer until first guide needs it) |
+| Component     | Purpose                                                 |
+| ------------- | ------------------------------------------------------- |
+| `<GuideInfo>` | Consistent top block — overview, requirements, rewards  |
+| `<YouTube>`   | Embed YouTube videos (defer until first guide needs it) |
 
 `<GuideInfo>` must be built before the first guide is written. `<YouTube>` is deferred.
 
@@ -169,6 +175,7 @@ Only add tiers that exist. A single-method guide skips tier headings entirely an
 ## Site Configuration
 
 Update these placeholders in `lib/shared.ts` before launch:
+
 - `appName` — change from "My App" to the site name
 - `gitConfig.user` / `gitConfig.repo` — point to the actual repo
 
